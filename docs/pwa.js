@@ -9,17 +9,17 @@
   let state = 'Preparing offline tools…';
   let installed = false;
   let registrationRef = null, verification = 0;
-  const shellFiles = ['index.html','style.css','engine.js','i18n.js','script.js','qr.js','pwa.js','manifest.webmanifest','icons/icon-192.png','icons/icon-512.png','icons/maskable-512.png','vendor/jsqr-1.4.0/jsQR.js'];
+  const shellFiles = ['./','style.css','engine.js','i18n.js','script.js','qr.js','pwa.js','manifest.webmanifest','icons/icon-192.png','icons/icon-512.png','icons/maskable-512.png','vendor/jsqr-1.4.0/jsQR.js'];
   async function verifyOffline() {
     const token = ++verification;
     if (!registrationRef || !navigator.serviceWorker.controller) return;
     try {
-      const cacheName = 'scamshield-shell:' + registrationRef.scope + ':2.0-public1';
+      const cacheName = 'scamshield-shell:' + registrationRef.scope + ':2.0-public2';
       const names = await caches.keys();
       const cache = names.includes(cacheName) ? await caches.open(cacheName) : null;
       const entries = cache ? await Promise.all(shellFiles.map(f=>cache.match(new URL(f,registrationRef.scope).href))) : [];
       if (token !== verification) return;
-      state = registrationRef.waiting ? 'An update is ready. Close all ScamShield windows and reopen.' : entries.length === shellFiles.length && entries.every(r=>r && r.ok) ? 'Core tools prepared for offline use.' : 'Offline files are incomplete. While connected, clear this site’s data and reload.';
+      state = registrationRef.waiting ? 'An update is ready. Close all ScamShield windows and reopen.' : entries.length === shellFiles.length && entries.every(r=>r && r.ok && !r.redirected) ? 'Core tools prepared for offline use.' : 'Offline files are incomplete. While connected, clear this site’s data and reload.';
       render();
     } catch (_) {if(token===verification){state='Offline setup failed. Reconnect and reload to try again.';render();}}
   }
