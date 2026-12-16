@@ -1,37 +1,170 @@
-# ScamShield MY — v2.0 public release candidate
+# 🛡️ ScamShield MY
 
 **Think. Check. Protect.**
 
-An independent student-built bilingual scam-awareness and screening web application for Malaysians. It uses explainable local rules, not an official scam database or verified verdict. A result without warnings does not establish safety.
+ScamShield MY is a bilingual cybersecurity awareness and
+scam screening web application designed to help Malaysians
+identify potential online scams and make safer digital decisions.
 
-## Features
+## 🌐 Live Application
 
-- English and Bahasa Melayu; light and dark themes and adjustable text size.
-- Message and URL screening; possible scam patterns and safety advice.
-- QR image and live camera decoding (no automatic navigation or payment verification).
-- Scam awareness quiz and Malaysian emergency guidance.
-- Installable PWA and cached core tools after initial setup on a compatible browser.
+https://scamshield-my.pages.dev
 
-Automatic screenshot OCR is intentionally omitted from the public edition while native OCR redistribution notices are unresolved. Use your full local v1.7.1 backup for OCR. No OCR binaries or language models are included here.
+## 📖 About the Project
 
-## Local test
+ScamShield MY was developed to promote digital safety
+among students, adults, and elderly users.
 
-From the folder containing `docs`, run:
+The application provides accessible and interactive tools
+for identifying common scam warning signs, checking
+suspicious links, and improving cybersecurity awareness.
 
-```powershell
-python -m http.server 8007 --bind 127.0.0.1
+Its interface is designed to be simple, responsive,
+and user-friendly.
+
+## ✨ Key Features
+
+- **Message Scanner** — Identifies potential scam
+  warning signs in suspicious messages.
+- **URL Checker** — Examines suspicious URL characteristics
+  without automatically visiting the destination.
+- **QR Code Scanner** — Supports image uploads and
+  real-time camera scanning.
+- **Scam Awareness Quiz** — Provides interactive
+  cybersecurity education.
+- **Emergency Help** — Provides scam response guidance
+  and links to official Malaysian resources.
+- **Bilingual Support** — English and Bahasa Melayu.
+- **Dark and Light Mode** — Customizable appearance.
+- **Adjustable Text Size** — Improves readability.
+- **Progressive Web App (PWA)** — Supports installation
+  on compatible desktop and mobile devices.
+- **Offline Support** — Core tools remain accessible
+  after successful offline setup.
+
+## 💻 Technologies Used
+
+| Technology | Purpose |
+|------------|---------|
+| HTML5 | Application structure |
+| CSS3 | Responsive UI and themes |
+| JavaScript | Application logic and scam screening |
+| jsQR | QR code decoding |
+| Service Workers | Offline functionality |
+| Web App Manifest | PWA installation |
+| Python | Local development and testing |
+| Node.js and npm | Dependency security checks |
+| GitHub | Version control |
+| Cloudflare Pages | Public hosting and deployment |
+
+## 🔐 Security and Privacy
+
+- Client-side scam screening.
+- Local QR code processing.
+- No account registration required.
+- Content Security Policy (CSP).
+- Input validation.
+- No automatic opening of scanned URLs.
+- Locally hosted QR decoding library.
+
+## 🧪 Testing
+
+The application has undergone multiple stages of testing,
+including:
+
+- Functional testing
+- Responsive interface testing
+- QR decoding and camera testing
+- Security regression testing
+- Dependency integrity verification
+- PWA installation testing
+- Online and offline testing
+- Android smartphone testing
+
+An npm audit performed during v1.7 development reported
+zero known vulnerabilities across 18 resolved packages.
+This does not guarantee complete application security.
+
+## 🚀 Run Locally
+
+Clone or download this repository.
+
+Navigate to the repository folder and run:
+
+```bash
+python -m http.server 8007 --bind 127.0.0.1 --directory docs
 ```
 
-Open `http://127.0.0.1:8007/docs/`. Test all retained tools, both languages/themes, camera access and offline launch. Camera hardware and installed PWA behavior must be tested on your device.
+Open the following address in your browser:
 
-## GitHub Pages
+http://127.0.0.1:8007/
 
-Create or clone the ScamShield-MY repository. Copy the `docs` folder and this README.md into its root. Commit and push to `main`. In Settings > Pages, set Source to Deploy from a branch, branch `main`, folder `/docs`, and Save. Verify the live HTTPS address and test on Android. Keep all local full-build archives, OCR assets, private screenshots, and audit-evidence outside the public repository. GitHub Pages does not require Python to keep running.
+## 📱 Installation
 
-## Third-party notices
+1. Visit the official ScamShield MY website.
+2. Open the browser menu.
+3. Select Install App or Add to Home Screen,
+   where supported.
+4. Launch ScamShield MY from your device.
 
-The QR decoder jsQR 1.4.0 and original Apache-2.0 license are included under docs/vendor. See docs/THIRD-PARTY-NOTICES.txt. This document is not a claim of a complete legal or security audit. The HTML uses a same-origin content security policy; GitHub Pages response headers are host-controlled.
+## 📂 Project Structure
 
-## Privacy and limitations
+```text
+ScamShield-MY/
+├── docs/
+│   ├── icons/
+│   ├── vendor/
+│   ├── index.html
+│   ├── style.css
+│   ├── script.js
+│   ├── engine.js
+│   ├── i18n.js
+│   ├── qr.js
+│   ├── pwa.js
+│   ├── sw.js
+│   ├── manifest.webmanifest
+│   └── THIRD-PARTY-NOTICES.txt
+└── README.md
+```
 
-ScamShield is designed to screen input on the user's device; the static host receives normal connection metadata. Do not enter personal credentials or OTPs. The project cannot guarantee that a link, message, QR code or payment recipient is safe. This is not a government service.
+## 📌 Project Status
+
+Current version: **v2.0 — Public Edition**
+
+Status: Deployed
+
+Automatic screenshot OCR was developed and tested in
+earlier local versions. It is temporarily excluded from
+the public edition pending third-party licensing review.
+
+## ⚠️ Disclaimer
+
+ScamShield MY is an independent educational cybersecurity
+project. It is not affiliated with any government agency,
+financial institution, or law enforcement organization.
+
+Its screening results identify potential warning signs
+and do not guarantee that a message, URL, or QR code
+is safe or fraudulent.
+
+Users should independently verify suspicious information
+through official channels.
+
+## 📄 Third-Party Attribution
+
+See [Third-Party Notices](docs/THIRD-PARTY-NOTICES.txt)
+for information about the libraries used in this release.
+
+## 🎯 Project Objectives
+
+- Promote cybersecurity awareness.
+- Encourage safer online decision-making.
+- Improve accessibility to digital safety tools.
+- Demonstrate practical software engineering skills.
+- Contribute to scam prevention education in Malaysia.
+
+---
+
+**ScamShield MY — Think. Check. Protect.**
+
+Developed as an independent software engineering project.
