@@ -1,0 +1,9 @@
+ScamShield MY v2.0 public edition | Third-party credits
+
+QR decoding: jsQR 1.4.0 by the jsQR contributors (including Cosmo Wolfe and Jefff Nelson).
+Project: https://github.com/cozmo/jsQR
+Package: https://www.npmjs.com/package/jsqr/v/1.4.0
+License: Apache License 2.0. Original license text is included at vendor/licenses/jsqr-1.4.0/LICENSE.
+The bundled jsQR.js is unchanged from the v1.7.1 review build.
+
+This public edition does not redistribute Tesseract.js, Tesseract.js Core, OCR trained-data files, or the automatic screenshot recognition feature.
